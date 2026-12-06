@@ -726,19 +726,21 @@
     });
 
     var btnDl = document.getElementById('btnDownloadCsv');
-    btnDl.addEventListener('click', function () {
-      var csv = '\uFEFF' + E.toCsvString(VIDEOS);
-      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'pan_piano_' + VIDEOS.length + '_tencent_audit.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      track('download_csv');
-    });
+    if (btnDl) {
+      btnDl.addEventListener('click', function () {
+        var csv = '\uFEFF' + E.toCsvString(VIDEOS);
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'pan_piano_' + VIDEOS.length + '_tencent_audit.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        track('download_csv');
+      });
+    }
   }
 
   // ── 启动入口 ──
