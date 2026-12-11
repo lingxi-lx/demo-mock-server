@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="34,305,593 字、26,910 天、976 个 undefined：拆一份 96MB 的古风 AI 设定集。100 句话撑起一半文本，4 岁的主角提前 14 年被叫「断眉沈」——这位沈策，是机器生成的。">
+  <title>我拆了那份 96MB 的《沈策》 | 数字直觉</title>
+  <script src="../../components/header.js" defer></script>
+  <link rel="stylesheet" href="../../components/header.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.44.0/dist/tabler-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261211">
+</head>
+<body>
+
+<main class="wrap">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+  <!-- ═══════════ 00 · HERO ═══════════ -->
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="kicker"><span class="dot"></span> DOCUMENT ANALYSIS · 96.0 MiB</div>
+      <h1>我拆了那份<br><span class="huge">96MB</span>的《沈策》</h1>
+      <p class="hero-deck">
+        34,305,593 个字，26,910 天，976 个 <code>undefined</code>。<br>
+        人设写了 732 个字，日记倒记了七十五年。这份勤奋，用错了地方。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#volume"><i class="ti ti-list-details"></i> 开始查看</a>
+        <a class="btn btn-ghost" href="#bug"><i class="ti ti-bug"></i> 直接看 976 个 bug</a>
+      </div>
+    </div>
+
+    <div class="hero-file">
+      <div class="file-card">
+        <div class="file-top">
+          <span class="file-type">TXT</span>
+          <span class="file-size">96.0 MiB</span>
+        </div>
+        <div class="file-name">沈策古风剧情设定完整版.txt</div>
+        <div class="file-meta">34,305,593 字符 · 935,682 行</div>
+        <canvas id="fileMiniheat" height="64" aria-hidden="true"></canvas>
+        <div class="file-foot">
+          <span>26,910 天</span><span>75 个年份</span><span>976 个 undefined</span>
+        </div>
+        <div class="file-stamp">已拆解</div>
+      </div>
+      <p class="file-note">原文件 96MB，未上传到本站；这里只放抽样与统计。</p>
+    </div>
+
+    <div class="hero-stats">
+      <div><b data-count="34305593">34,305,593</b><span>字符</span></div>
+      <div><b data-count="26910">26,910</b><span>天</span></div>
+      <div><b data-count="846488">846,488</b><span>字段行</span></div>
+      <div><b data-count="976">976</b><span>个 undefined</span></div>
+    </div>
+    <div class="scroll-hint"><i class="ti ti-chevron-down"></i> 往下滚，看看这台机器怎么过完七十五年</div>
+  </section>
+
+  <!-- ═══════════ 01 · 体量 ═══════════ -->
+  <section class="section reveal" id="volume">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <h2>96MB 里，设定只占 <em>1.9%</em></h2>
+      <p class="section-deck">十二卷里，98.1% 的字符都花在「编年」上。写人物的《本传》只有 732 个字符——人设一屏，日记一生。</p>
+    </div>
+
+    <div class="volume-strip" id="volumeStrip" aria-label="各卷字符占比"></div>
+    <div class="volume-legend" id="volumeLegend"></div>
+
+    <div class="volume-grid">
+      <div class="big-stat volume-callout">
+        <span class="bs-num">732</span>
+        <span class="bs-unit">字符</span>
+        <p>卷二《本传》的全部人物设定。<br>其余 34,304,861 个字符，都在替他过日子。</p>
+        <div class="bs-ratio">1 : 46,866</div>
+      </div>
+      <div class="volume-table" id="volumeTable"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 02 · 重复 ═══════════ -->
+  <section class="section reveal" id="repeat">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <h2><em>100 句话</em>，撑起一半</h2>
+      <p class="section-deck">把 846,488 条字段摊开，只有 59,827 条是唯一的。前 100 句就覆盖了 48.4%——背下这一百句，你比作者更懂沈策。</p>
+    </div>
+
+    <div class="repeat-layout">
+      <div class="heat-panel">
+        <div class="heat-head">
+          <span><i class="ti ti-grid-dots"></i> 26,910 天，一天一格</span>
+          <span class="heat-hint">颜色越金，命中高频句的字段越多</span>
+        </div>
+        <div class="heat-wrap">
+          <canvas id="heatmap" aria-label="26,910 天的重复度热力图"></canvas>
+          <canvas id="heatOverlay" aria-hidden="true"></canvas>
+          <div class="heat-tooltip" id="heatTooltip" hidden></div>
+        </div>
+        <div class="heat-legend">
+          <span>0</span><i class="heat-gradient"></i><span>31 个字段全中</span>
+        </div>
+        <div class="heat-actions">
+          <button class="btn btn-sm" id="randomDay"><i class="ti ti-dice"></i> 随机一天</button>
+          <button class="btn btn-sm btn-ghost" id="jumpFirst">第 1 天</button>
+          <button class="btn btn-sm btn-ghost" id="jumpLast">最后 1 天</button>
+          <span class="heat-readout" id="heatReadout">点一格，拆一天</span>
+        </div>
+      </div>
+
+      <aside class="repeat-side">
+        <div class="mini-stat">
+          <b>48.4%</b>
+          <span>的字段行来自前 100 句</span>
+        </div>
+        <div class="top-sentences" id="topSentences"></div>
+        <div class="sentence-detail" id="sentenceDetail">点一句，看它出现在哪些字段。</div>
+        <div class="coverage-bars" id="coverageBars"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 · 语法 ═══════════ -->
+  <section class="section reveal" id="grammar">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <h2><em>31 个格子</em>，26,910 次填空</h2>
+      <p class="section-deck">每天固定 31 个字段，顺序不变。说是日记，其实是往同一张表格里填了 26,910 次。</p>
+    </div>
+
+    <div class="grammar-layout">
+      <div class="day-panel">
+        <div class="day-controls">
+          <button class="btn btn-sm btn-ghost" id="dayPrev"><i class="ti ti-chevron-left"></i> 上一天</button>
+          <button class="btn btn-sm btn-primary" id="dayRandom"><i class="ti ti-dice"></i> 换一天</button>
+          <button class="btn btn-sm btn-ghost" id="dayNext">下一天 <i class="ti ti-chevron-right"></i></button>
+          <label class="top-toggle"><input type="checkbox" id="dayOnlyTop"> 只看高频句</label>
+          <label class="year-jump">跳到 <input type="range" id="dayYear" min="14" max="88" value="14"><span id="dayYearLabel">永嘉十四年</span></label>
+        </div>
+        <div id="dayCard"></div>
+      </div>
+
+      <aside class="pool-panel">
+        <div class="mini-stat">
+          <b>107,640</b>
+          <span>段问答 = 26,910 天 × 4，翻来覆去就那 15 段</span>
+        </div>
+        <h3 class="pool-title">写法最少的 12 个格子</h3>
+        <div class="chart-box"><canvas id="fieldChart" aria-label="字段写法数量"></canvas></div>
+        <div class="field-detail" id="fieldDetail">点一根柱，看这个词库。</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════ 04 · 时间 ═══════════ -->
+  <section class="section reveal" id="time">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <h2>4 岁的<em>断眉沈</em>，和 8,817 次「追兵第三回」</h2>
+      <p class="section-deck">四岁就被人叫「断眉沈」，眉毛二十八年才割；左肋的伤要等三十八年才挨上。这份档案记事情，从来不管先后。</p>
+    </div>
+
+    <div class="time-layout">
+      <div class="timeline-panel">
+        <div class="time-display">
+          <div><b id="timeYear">永嘉十四年</b><span id="timeAge">他 4 岁</span></div>
+          <div class="time-counters" id="timeCounters"></div>
+        </div>
+        <input type="range" id="yearRange" min="14" max="88" value="14" aria-label="选择年份">
+        <div class="time-events" id="timeEvents"></div>
+        <div class="event-legend">永嘉 28 年割眉 · 36 年咳起 · 37 年雁门 · 38 年守城 · 39 年沉河</div>
+        <div class="year-ticks" id="yearTicks" aria-label="按年份跳转"></div>
+        <div class="quote-card" id="yearQuote"></div>
+      </div>
+
+      <aside class="time-side">
+        <h3 class="pool-title">事件发生前，它已经出现了</h3>
+        <div class="anach-bars" id="anachBars"></div>
+        <div class="one-time">
+          <b>8,817</b>
+          <p>次「追兵第一回…第三回没躲…」。设定里追兵来过三次；正文里，这句话重复了 8,817 次。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════ 05 · 模板痕迹 ═══════════ -->
+  <section class="section reveal" id="bug">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <h2><em>976 个 undefined</em>：模板下标留下的位置</h2>
+      <p class="section-deck">897 个「初十」写成了「初undefined」，28 封信的落款也是，51 则评语成了「第undefined十则」。古风写到这里，突然说了句 JavaScript。</p>
+    </div>
+
+    <div class="bug-layout">
+      <div class="bug-left">
+        <div class="bug-big"><b id="bugBig">976</b><span>处模板泄漏</span></div>
+        <div class="bug-cards" id="bugCards"></div>
+        <div class="bug-detail" id="bugDetail"></div>
+        <div class="code-card">
+          <div class="code-head"><span>生成器的两行代码</span><i class="ti ti-code"></i></div>
+          <pre><code>初十      → 初undefined     <span class="cm">// 第 10 个日名是 undefined</span>
+第十则    → 第undefined十则  <span class="cm">// 10-19 的序号是 undefined</span></code></pre>
+          <p>Python 会写 <code>None</code>，只有 JavaScript 会写 <code>undefined</code>。两个数组、两个下标，漏掉了初十和第十到十九则。编程语言把「作者」卖了。</p>
+        </div>
+      </div>
+
+      <div class="bug-right">
+        <div class="bug-wall-head"><span>897 个坏日期</span><span>一格 = 一个月的初十</span></div>
+        <div class="bug-wall" id="bugWall"></div>
+        <div class="bug-wall-note">从永嘉十四年正月，到永嘉八十八年九月；每个月的初十都没了名字。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 06 · 长度 ═══════════ -->
+  <section class="section reveal" id="length">
+    <div class="section-head">
+      <div class="section-num">06</div>
+      <h2><em>长度</em>与质量</h2>
+      <p class="section-deck">34,305,593 字 ≈ 2,287 万 token。128K 的上下文要 175 个才装得下，1M 的也要 22 个。截图里那台服务器，输得不冤。</p>
+    </div>
+
+    <div class="length-layout">
+      <div class="works-panel">
+        <h3 class="pool-title">它等于几本小说？</h3>
+        <div class="works-bars" id="worksBars"></div>
+        <p class="works-note">按字符数比较：《沈策》≈ 6.4 部《斗破苍穹》、57 部《三国演义》。字数是赢了，别的不好说。</p>
+      </div>
+
+      <div class="context-panel">
+        <h3 class="pool-title">一个上下文能装几份？</h3>
+        <label class="ctx-control">
+          <span>上下文窗口</span>
+          <input type="range" id="ctxRange" min="128" max="2048" step="128" value="1024">
+          <b id="ctxLabel">1M</b>
+        </label>
+        <div class="ctx-big"><b id="ctxCopies">22</b><span>个窗口才装得下</span></div>
+        <p class="ctx-note" id="ctxNote">1M token 的上下文，只能装下这份文档的 1/22。</p>
+        <div class="length-stats" id="lengthStats">
+          <div><b>10.9 MB</b><span>gzip 后</span></div>
+          <div><b>2,287 万</b><span>token 粗估</span></div>
+          <div><b>7.07%</b><span>唯一文本占比</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="closing-mark">“</div>
+      <p>每一句都通顺，<br>只是这七十五年，沈策没有一天真的存在过。</p>
+      <div class="closing-links">
+        <a class="btn btn-primary" href="#top"><i class="ti ti-arrow-up"></i> 回到开头</a>
+        <a class="btn btn-ghost" href="https://www.zhihu.com/question/2106089468235092468/answer/2109508831877260281" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> 原始知乎回答</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>数据来源：本地 96.0 MiB 的《沈策古风剧情设定完整版.txt》，Python 流式抽取；原始文件不入库、不上传。</p>
+    <p>全部数字由脚本产出：26,910 天、846,488 条字段、59,827 条唯一文本。页面只展示抽样日与统计，不展示全文。</p>
+    <p class="foot-links">
+      <a href="https://github.com/MingGH/demo-mock-server" target="_blank" rel="noopener">GitHub 源码</a>
+      <span>·</span>
+      <a href="../../index.html">数字直觉</a>
+      <span>·</span>
+      <a href="#top">回到顶部</a>
+    </p>
+  </footer>
+</main>
+
+<!-- 日卡弹层 -->
+<div class="modal" id="dayModal" hidden>
+  <div class="modal-backdrop" data-close="modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="某一天">
+    <button class="modal-close" id="modalClose" aria-label="关闭"><i class="ti ti-x"></i></button>
+    <div id="modalDay"></div>
+  </div>
+</div>
+
+<script src="data.js?v=20261211"></script>
+<script src="engine.js?v=20261211"></script>
+<script src="app.js?v=20261211"></script>
+</body>
+</html>

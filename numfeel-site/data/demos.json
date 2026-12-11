@@ -895,6 +895,12 @@
       "icon": "ti-code",
       "demos": [
         {
+          "href": "pages/shence-96mb/",
+          "icon": "ti-microscope",
+          "title": "我拆了那份 96MB 的《沈策》",
+          "desc": "34,305,593 字、26,910 天、976 个 undefined：拆一份 96MB 的古风 AI 设定集。100 句话撑起一半文本，4 岁的主角提前 14 年被叫「断眉沈」——这位沈策，是机器生成的。"
+        },
+        {
           "href": "pages/qr-logo/",
           "icon": "ti-qrcode",
           "title": "二维码中间的 Logo 花掉多少纠错预算",
