@@ -1,0 +1,287 @@
+/**
+ * NFPromo — 赞助位样式（配 components/promo.js 使用）。
+ *
+ * 只负责赞助卡本身；.rail-card / .rail-kicker 复用 header.css，
+ * 让侧栏那张卡和站内其它卡片保持同一套视觉语言，不像贴上去的横幅。
+ *
+ * 品牌绿 #12c9a5 是腾讯云 WorkBuddy 的标识色，刻意区别于站内的语义色
+ * （金=重点、绿=正确、红=警告），配合「赞助内容 · 广告」标签，读者一眼知道这是推广。
+ */
+
+/* ── 通用卡片 ─────────────────────────────────────────── */
+
+body.numfeel-shell .nf-promo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 22px 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(18, 201, 165, 0.24);
+  background:
+    radial-gradient(circle at 88% 18%, rgba(18, 201, 165, 0.16), transparent 42%),
+    linear-gradient(160deg, rgba(24, 22, 18, 0.92), rgba(16, 14, 11, 0.86));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+}
+
+body.numfeel-shell .nf-promo-body {
+  min-width: 0;
+}
+
+body.numfeel-shell .nf-promo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: rgba(242, 228, 207, 0.44);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ── tab 切换 ─────────────────────────────────────────── */
+
+body.numfeel-shell .nf-promo-tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 228, 207, 0.1);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+body.numfeel-shell .nf-promo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 7px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(242, 228, 207, 0.6);
+  font-size: 12.5px;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.22s var(--nf-ease), background 0.22s var(--nf-ease), border-color 0.22s var(--nf-ease);
+}
+
+body.numfeel-shell .nf-promo-tab .ti {
+  font-size: 14px;
+  pointer-events: none;
+}
+
+body.numfeel-shell .nf-promo-tab span {
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+body.numfeel-shell .nf-promo-tab:hover {
+  color: var(--nf-paper);
+  background: rgba(242, 228, 207, 0.06);
+}
+
+body.numfeel-shell .nf-promo-tab.is-active {
+  color: #0d1512;
+  background: rgba(157, 240, 221, 0.92);
+  border-color: rgba(157, 240, 221, 0.92);
+  font-weight: 600;
+}
+
+body.numfeel-shell .nf-promo h3 {
+  margin: 0 0 8px;
+  color: var(--nf-paper);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  /* 腾讯云给的文案是一整句（26 个字），balance 让换行均匀，避免最后一行只剩一个「中」。
+     不支持的浏览器按普通换行显示，不影响可读性。 */
+  text-wrap: balance;
+}
+
+body.numfeel-shell .nf-promo-lines p {
+  margin: 0 0 4px;
+  color: var(--nf-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+body.numfeel-shell .nf-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 201, 165, 0.45);
+  background: rgba(18, 201, 165, 0.12);
+  color: #9df0dd;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.26s var(--nf-ease), background 0.26s var(--nf-ease), border-color 0.26s var(--nf-ease);
+}
+
+body.numfeel-shell .nf-promo-cta:hover {
+  transform: translateY(-1px);
+  background: rgba(18, 201, 165, 0.2);
+  border-color: rgba(18, 201, 165, 0.7);
+}
+
+body.numfeel-shell .nf-promo-cta .ti {
+  font-size: 14px;
+  pointer-events: none;
+}
+
+body.numfeel-shell .nf-promo-art {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(242, 228, 207, 0.1);
+  line-height: 0;
+  transition: transform 0.26s var(--nf-ease), border-color 0.26s var(--nf-ease);
+}
+
+body.numfeel-shell .nf-promo-art:hover {
+  transform: translateY(-2px);
+  border-color: rgba(18, 201, 165, 0.5);
+}
+
+body.numfeel-shell .nf-promo.nf-promo-noart {
+  grid-template-columns: 1fr;
+}
+
+body.numfeel-shell .nf-promo-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── 槽位 rail：详情页侧栏第三张卡 ─────────────────────── */
+
+body.numfeel-shell .rail-card.nf-promo-rail {
+  border-color: rgba(18, 201, 165, 0.26);
+  background: linear-gradient(160deg, rgba(26, 24, 19, 0.94), rgba(18, 15, 12, 0.86));
+  transition: opacity 0.35s var(--nf-ease), transform 0.35s var(--nf-ease);
+}
+
+/* 底部横卡进视野时，侧栏卡让位（由 promo.js 的 yieldRailToInline 切换 class） */
+body.numfeel-shell .rail-card.nf-promo-rail.nf-promo-tucked {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .rail-kicker,
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-kicker {
+  color: rgba(157, 240, 221, 0.7);
+  letter-spacing: 0.12em;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-kicker {
+  display: flex;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 3px;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-tab {
+  flex: 1;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-tab .ti {
+  font-size: 12px;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail h3 {
+  margin: 0 0 8px;
+  color: var(--nf-paper);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-lines p {
+  color: var(--nf-muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+body.numfeel-shell .rail-card.nf-promo-rail .nf-promo-cta {
+  margin-top: 12px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+/* ── 槽位 inline：详情页「继续探索」之后的横向卡 ───────── */
+
+body.numfeel-shell .nf-promo-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(242, 228, 207, 0.36);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s var(--nf-ease), background 0.2s var(--nf-ease);
+}
+
+body.numfeel-shell .nf-promo-close:hover {
+  color: var(--nf-paper);
+  background: rgba(242, 228, 207, 0.08);
+}
+
+body.numfeel-shell.detail-page .nf-promo-inline {
+  padding-right: 52px;
+}
+
+/* ── 槽位 band：首页「精选」之后的横幅 ─────────────────── */
+
+body.numfeel-shell.home-page .nf-promo-band {
+  margin-top: 2.4rem;
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+/* ── 响应式 ───────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  body.numfeel-shell .nf-promo,
+  body.numfeel-shell.home-page .nf-promo-band {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px 18px 20px;
+  }
+  /* 窄屏不显示创意图，省流量也省垂直空间（元素仍在 DOM 里，拉宽窗口立刻回来） */
+  body.numfeel-shell .nf-promo .nf-promo-art {
+    display: none;
+  }
+  body.numfeel-shell .nf-promo.nf-promo-noart {
+    grid-template-columns: 1fr;
+  }
+  body.numfeel-shell.detail-page .nf-promo-inline {
+    padding-right: 44px;
+  }
+  body.numfeel-shell .nf-promo-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+  }
+}

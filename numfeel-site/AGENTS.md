@@ -169,6 +169,25 @@ NFTrack.trackOnce('session_start', { mode: 'standard' });          // 整个会�
 - key 以 `_` 开头（如 `_sample`）视为说明条目，不会渲染。
 - 反链卡片渲染失败会被 try/catch 兜底，不影响 demo 主体功能。
 
+## 如何改赞助位（腾讯云 CPS）
+
+同样是**配置驱动 + 全局注入**，`components/header.js` 已注入 `components/promo.js`，所有页面自动具备能力，
+**不要为了放广告去改任何 demo 页面**。详细投放策略见 `components/promo.README.md`。
+
+- 两条物料 + tab 切换，都在 `components/promo.js` 顶部的 `OFFERS`：
+  `workbuddy`（AI 办公，`redirect=6871`）、`cloud`（云服务器/数据库等特惠，`redirect=2446`）。
+- 三个槽位：`rail`（详情页右侧 sticky 卡）、`inline`（详情页「继续探索」之后）、`band`（首页分类列表之前）。
+  三个槽位都渲染 tab；同页两张卡共用一个选择（`switchOffer()` 统一刷新）。
+- 默认展示哪条由 `CONTEXT`（slug → 物料 id）决定，读者切过之后以读者的选择为准（`localStorage: nf_promo_offer`）。
+- **文案一律用腾讯云给的原文，不要在代码里自己拟**（价格、产品名写错就是对不上账和对不上广告法）。
+  `CONTEXT` 只决定先给谁看，不改一个字。
+- **不要加新的广告位**，尤其是首屏、正文中间、导航栏——会直接违反下面「交互设计原则」的第 1、2 条。
+  多一条需求用 tab 解决，不要再堆一块位置。
+- 投放链接带 `cps_key`，`buildHref()` 原样返回，**不要追加 `utm_*` 或重排参数**（会掉返佣归属）；
+  归因走自家埋点 `promo_view` / `promo_click` / `promo_tab`（props：`promo` / `slot` / `offer` / `demo`）。
+- 全站撤掉：`CONFIG.enabled` 改成 `false`，不用删代码。
+- 改动后必须跑 `node components/promo.test.js`（120 条）。
+
 ## Git 提交规范
 
 - 使用 **Conventional Commits**：`feat: 新增xxx演示页面` / `fix: 修复xxx` / `chore: 更新首页卡片数据`。`docs:` 前缀仅用于项目文档（README 等）。

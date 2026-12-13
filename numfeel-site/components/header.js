@@ -92,6 +92,11 @@
     ensureScript('data-zhihu-link-script', {
       src: prefix + 'components/zhihu-link.js'
     });
+    // 赞助位（腾讯云 CPS，两条物料 + tab）：配置与槽位逻辑都在 promo.js，全局注入后自动挂载，
+    // 页面壳建好时会收到 nf:shell-ready 事件（见 boot）。
+    ensureScript('data-promo-script', {
+      src: prefix + 'components/promo.js'
+    });
     // 广告脚本改用 async 加载，且推迟到 window load 之后再注入，避免与首屏关键资源抢带宽、阻塞渲染。
     scheduleAdsScript();
     ensureScript('data-iconify-script', {
@@ -142,6 +147,25 @@
     }
 
     window.addEventListener('keydown', handleEscape);
+
+    // 页面壳就绪信号：赞助位等外部组件（如 components/promo.js）挂载在侧栏/内容尾部，
+    // 必须等 rail 建好再动手，否则会挂到不存在的节点上。
+    dispatchShellEvent('nf:shell-ready');
+  }
+
+  /**
+   * 派发站内自定义事件。用作 header.js 与外部组件之间的就绪信号，
+   * 比轮询 DOM 稳，也比分摊 setTimeout 可靠。失败静默（老浏览器/被拦截都不该影响页面）。
+   *
+   * @param {string} name 事件名，如 'nf:shell-ready'
+   * @returns {void}
+   */
+  function dispatchShellEvent(name) {
+    try {
+      document.dispatchEvent(new CustomEvent(name));
+    } catch (e) {
+      // ignore
+    }
   }
 
   function ensureScript(flagName, options) {
@@ -849,6 +873,8 @@
             </div>\
           </div>';
         container.appendChild(footer);
+        // 「继续探索」是页面正文的收尾，赞助位要插在它之后（读者读完的时刻）
+        dispatchShellEvent('nf:related-ready');
       })
       .catch(function() {}); // 静默失败，不影响主页面
   }
