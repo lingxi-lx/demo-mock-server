@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="一个二维码最多能存多少信息？把 QR Code 标准里最大的 Version 40-L 在 Byte 模式下塞到最后一个字节：177 × 177 模块、2,953 字节、23,624 个净比特。扫码就能读到一封刚好写到容量尽头的信。">
+  <title>极限二维码：把 2,953 字节塞进一张码 | 数字直觉</title>
+  <script src="../../components/header.js" defer></script>
+  <link rel="stylesheet" href="../../components/header.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.44.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css?v=20261219-5">
+</head>
+<body class="qr-max-page">
+<div class="container">
+
+  <!-- ═══════════════════════════════════════════════
+       00 · HERO：展品与扫码入口
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-hero" id="top">
+    <div class="qm-hero-copy">
+      <div class="qm-kicker"><span class="qm-kicker-dot"></span>QR CODE · VERSION 40-L · SPECIMEN 001</div>
+      <h1 class="qm-title">
+        <span class="qm-title-line">把 <em class="qm-num">2,953</em> 字节，</span>
+        <span class="qm-title-line">压进一张二维码。</span>
+      </h1>
+      <p class="qm-deck">一个标准二维码最多能存多少？答案藏在第 40 版的 <strong>177 × 177</strong> 个格子里。我把它一格不剩地装满，写成了一封给扫描者的信——拿起手机，直接扫它。</p>
+      <div class="qm-hero-actions">
+        <button class="qm-btn qm-btn-primary" id="openZoomBtn" type="button"><i class="ti ti-zoom-in"></i>放大扫一扫</button>
+        <button class="qm-btn" id="downloadPngBtn" type="button"><i class="ti ti-download"></i>保存高清 PNG</button>
+        <button class="qm-btn qm-btn-ghost" id="downloadSvgBtn" type="button"><i class="ti ti-file-code"></i>矢量 SVG</button>
+      </div>
+      <div class="qm-hero-meta" aria-label="二维码规格">
+        <div><strong>177 × 177</strong><span>模块</span></div>
+        <div><strong>23,624</strong><span>Byte 净比特</span></div>
+        <div><strong>Version 40 · L</strong><span>标准最大档</span></div>
+      </div>
+    </div>
+
+    <div class="qm-hero-art">
+      <figure class="qm-specimen" id="specimen">
+        <span class="qm-crop qm-crop-tl" aria-hidden="true"></span>
+        <span class="qm-crop qm-crop-tr" aria-hidden="true"></span>
+        <span class="qm-crop qm-crop-bl" aria-hidden="true"></span>
+        <span class="qm-crop qm-crop-br" aria-hidden="true"></span>
+
+        <div class="qm-specimen-top">
+          <div class="qm-specimen-id">
+            <span class="qm-specimen-zh">极限标本 · 001</span>
+            <span class="qm-specimen-en">QR CODE MODEL 2 / ISO·IEC 18004</span>
+          </div>
+          <div class="qm-specimen-tools">
+            <span class="qm-zoom-label"><i class="ti ti-zoom-in"></i>点码放大</span>
+            <span class="qm-seal" aria-label="容量已满">满<br>格</span>
+          </div>
+        </div>
+
+        <button class="qm-qr-frame" id="qrFrame" type="button" aria-label="点击放大当前二维码">
+          <canvas id="qrCanvas" width="1480" height="1480" role="img" aria-label="当前承载 2,953 字节的 Version 40 二维码"></canvas>
+        </button>
+
+        <figcaption class="qm-specimen-foot">
+          <div><span>MODE</span><b id="specMode">BYTE · UTF-8</b></div>
+          <div><span>PAYLOAD</span><b id="specContent">LETTER · 1,128 字符</b></div>
+          <div><span>CAPACITY</span><b id="specPayload">2,953 / 2,953 B</b></div>
+        </figcaption>
+        <div class="qm-specimen-micro" aria-hidden="true">177 × 177 MODULES · 23,624 BITS · NO LOGO · NO SPARE BYTE</div>
+      </figure>
+      <div class="qm-art-note"><span class="qm-live-dot"></span><span id="heroNote">默认展品：一封 1,128 个字符的信，UTF-8 恰好 2,953 字节</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       载荷切换台：四种把容量塞满的方式
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-dock" aria-label="四种满载样本">
+    <div class="qm-dock-head">
+      <div>
+        <span class="qm-eyebrow">SWITCH THE PAYLOAD</span>
+        <h2>同一个上限，四种装法</h2>
+      </div>
+      <p class="qm-dock-lead">全部都是 Version 40-L；切换会立刻重画上面的二维码，容量始终是 100%。</p>
+    </div>
+
+    <div class="qm-tabs" id="payloadTabs" role="group" aria-label="选择满载样本">
+      <button class="qm-tab is-active" type="button" data-mode="letter" aria-pressed="true">
+        <span class="qm-tab-no">01</span><b>满格信</b><span class="qm-tab-val">2,953 B</span>
+      </button>
+      <button class="qm-tab" type="button" data-mode="numeric" aria-pressed="false">
+        <span class="qm-tab-no">02</span><b>纯数字</b><span class="qm-tab-val">7,089 位</span>
+      </button>
+      <button class="qm-tab" type="button" data-mode="alphanumeric" aria-pressed="false">
+        <span class="qm-tab-no">03</span><b>字母数字</b><span class="qm-tab-val">4,296 字符</span>
+      </button>
+      <button class="qm-tab" type="button" data-mode="random" aria-pressed="false">
+        <span class="qm-tab-no">04</span><b>随机字节</b><span class="qm-tab-val">2,953 B</span>
+      </button>
+    </div>
+
+    <div class="qm-dock-body">
+      <div class="qm-dock-desc">
+        <h3 id="payloadTitle">一封写到容量尽头的信</h3>
+        <p id="payloadDesc">1,128 个字符，UTF-8 编码后恰好 2,953 字节。手机扫出来可以直接读。</p>
+      </div>
+      <div class="qm-dock-actions">
+        <button class="qm-inline-btn" id="rerollRandomBtn" type="button" hidden><i class="ti ti-refresh"></i>换一批随机字节</button>
+        <button class="qm-inline-btn" id="toggleReaderBtn" type="button" aria-expanded="false" aria-controls="readerPanel"><i class="ti ti-book"></i><span id="toggleReaderLabel">查看正文</span></button>
+        <button class="qm-inline-btn qm-inline-btn-gold" id="copyPayloadBtn" type="button"><i class="ti ti-copy"></i><span id="copyPayloadLabel">复制正文</span></button>
+      </div>
+    </div>
+
+    <div class="qm-reader" id="readerPanel" hidden>
+      <div class="qm-reader-head">
+        <div>
+          <span class="qm-eyebrow">PAYLOAD PREVIEW</span>
+          <h3 id="readerTitle">直接读这封信</h3>
+        </div>
+        <span class="qm-reader-meta" id="readerMeta">2,953 B · UTF-8</span>
+      </div>
+      <pre class="qm-reader-text" id="readerText" tabindex="0"></pre>
+      <div class="qm-reader-foot" id="readerFoot"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       01 · 容量天花板
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-section" id="ceiling">
+    <div class="qm-sec-head">
+      <div class="qm-sec-index" aria-hidden="true">01</div>
+      <div class="qm-sec-title">
+        <span class="qm-kicker">THE CEILING</span>
+        <h2>先看天花板：<span class="qm-hl">177 × 177</span>，到头了</h2>
+        <p class="qm-sec-deck">QR Code 的尺寸只有 40 档。第 1 版 21 × 21 格，之后每升一版，横竖各多 4 格；第 40 版是 177 × 177 格，从此封顶。</p>
+      </div>
+    </div>
+
+    <div class="qm-ceiling-grid">
+      <div class="qm-panel qm-modes-panel">
+        <div class="qm-panel-head">
+          <h3>同一张第 40 版，四种读法</h3>
+          <span class="qm-panel-tag">L 级纠错 · 单段编码</span>
+        </div>
+        <p class="qm-panel-note">模式决定一个字符要花多少比特：数字最省空间，字节最贵，也最自由。</p>
+        <div class="qm-mode-grid" id="modeFactsGrid"></div>
+
+        <div class="qm-table-wrap">
+          <table class="qm-ec-table">
+            <caption>加纠错，就要拿容量来换 —— Version 40 各等级上限</caption>
+            <thead>
+              <tr><th>纠错</th><th>可恢复</th><th>数字</th><th>字母数字</th><th>字节</th><th>汉字 *</th></tr>
+            </thead>
+            <tbody id="ecTableBody"></tbody>
+          </table>
+        </div>
+        <p class="qm-fine">* 汉字按 UTF-8 每字 3 字节计算；标准里的 Shift_JIS 汉字模式（13 bit/字）在 L 级最多 1,817 个双字节字符（日文汉字、假名与符号）。</p>
+      </div>
+
+      <div class="qm-panel qm-ladder-panel">
+        <div class="qm-panel-head">
+          <h3>从第 1 版爬到第 40 版</h3>
+          <span class="qm-panel-tag">L 级 · Byte 模式</span>
+        </div>
+        <p class="qm-panel-note">每一行是一条「字节容量」的尺子。注意长度不是线性的。</p>
+        <div class="qm-ladder" id="versionLadder"></div>
+
+        <div class="qm-ladder-summary">
+          <div class="qm-ladder-big">17 <i>→</i> 2,953 <small>B</small></div>
+          <p>边长从 21 格长到 177 格，字节容量涨了约 <strong>174 倍</strong>。标准没有再画第 41 版。</p>
+        </div>
+
+        <div class="qm-note"><i class="ti ti-info-circle"></i><span>本页说的「最大」，都指单个标准 QR Code（Model 2）、Version 40、L 级纠错的单段编码。拼接多张码或专有码制不算。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       02 · 解剖这张码
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-section" id="anatomy">
+    <div class="qm-sec-head">
+      <div class="qm-sec-index" aria-hidden="true">02</div>
+      <div class="qm-sec-title">
+        <span class="qm-kicker">ANATOMY</span>
+        <h2>31,329 个格子，<span class="qm-hl">不是全都用来装内容</span></h2>
+        <p class="qm-sec-deck">177 × 177 = 31,329 个模块。先扣掉不携带正文的功能图形，再扣掉纠错码字，最后才剩下能写下内容的 23,648 个数据比特。</p>
+      </div>
+    </div>
+
+    <div class="qm-anatomy-grid">
+      <div class="qm-panel qm-map-panel">
+        <div class="qm-panel-head">
+          <h3>把这张码拆成两类格子</h3>
+          <div class="qm-seg" role="group" aria-label="解剖视图切换">
+            <button class="qm-seg-btn is-active" type="button" data-view="function" aria-pressed="true">功能图形</button>
+            <button class="qm-seg-btn" type="button" data-view="raw" aria-pressed="false">原始码</button>
+          </div>
+        </div>
+        <p class="qm-panel-note" id="anatomyNote">朱砂色只负责让镜头认出网格；金色区域才是承载数据与纠错码字的地方。</p>
+        <div class="qm-map-frame">
+          <canvas id="anatomyCanvas" width="708" height="708" role="img" aria-label="当前二维码的功能图形与信息区域分布图"></canvas>
+        </div>
+        <div class="qm-map-legend" id="anatomyLegend">
+          <span><i class="qm-swatch qm-swatch-fn"></i>功能图形 <b>1,681</b> 格</span>
+          <span><i class="qm-swatch qm-swatch-data"></i>信息区 <b>29,648</b> 格 = 29,648 bit</span>
+        </div>
+        <p class="qm-map-cap">三个角落的「回」字是定位图形；其余朱砂格还包括分隔符、时序图形、校正图形、格式与版本信息。它们不装正文，却决定扫码器能不能把透视、旋转和网格校正回来。</p>
+      </div>
+
+      <div class="qm-panel qm-ledger-panel">
+        <div class="qm-panel-head">
+          <h3>一张码的账本</h3>
+          <span class="qm-panel-tag">Version 40-L · Byte</span>
+        </div>
+        <p class="qm-panel-note">从 31,329 个格子一路扣到 2,953 字节，每一步都能对上。</p>
+
+        <div class="qm-ledger">
+          <div class="qm-ledger-row"><span>总模块</span><b>31,329 格</b></div>
+          <div class="qm-ledger-row qm-minus"><span>功能图形</span><b>− 1,681 格</b></div>
+          <div class="qm-ledger-row"><span>信息模块（每格 1 bit）</span><b>29,648 格 = 29,648 bit</b></div>
+          <div class="qm-ledger-row"><span>总码字（每码字 8 bit）</span><b>3,706 个</b></div>
+          <div class="qm-ledger-row qm-minus"><span>L 级纠错（25 块 × 30 码字）</span><b>− 750 码字</b></div>
+          <div class="qm-ledger-row"><span>数据码字</span><b>2,956 个 = 23,648 bit</b></div>
+          <div class="qm-ledger-row qm-minus"><span>Byte 模式头（4 bit 模式 + 16 bit 长度）</span><b>− 20 bit</b></div>
+          <div class="qm-ledger-row qm-ledger-total"><span>可写入正文</span><b>2,953 字节 = 23,624 bit</b></div>
+          <div class="qm-ledger-row"><span>凑不满 1 字节的余量</span><b>4 bit</b></div>
+        </div>
+
+        <div class="qm-stack">
+          <div class="qm-stack-top">
+            <span>3,706 个码字的去向</span>
+            <span><i class="qm-stack-dot qm-stack-dot-data"></i>数据 2,956 <i class="qm-stack-dot qm-stack-dot-ec"></i>纠错 750</span>
+          </div>
+          <div class="qm-stackbar" role="img" aria-label="数据码字 2,956 个，占 79.8%；纠错码字 750 个，占 20.2%">
+            <span class="qm-stack-data"></span><span class="qm-stack-ec"></span>
+          </div>
+        </div>
+
+        <div class="qm-formula">
+          <span>算给你看</span>
+          <code>(2,956 × 8 − 4 − 16) = 23,628 bit</code>
+          <code>⌊23,628 ÷ 8⌋ = 2,953 字节 · 余 4 bit</code>
+        </div>
+        <p class="qm-fine">那 4 bit 不是藏起来的「第 2,954 个字节」：Byte 模式按整字节写入，4 bit 凑不满一个字节，只能留空。另外，750 个纠错码字是里德-所罗门校验位，不能当成 750 个可随意删掉的数据码字；L 级的 7% 是标称容错比例。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       03 · 真的扫得出来吗
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-section" id="scan">
+    <div class="qm-sec-head">
+      <div class="qm-sec-index" aria-hidden="true">03</div>
+      <div class="qm-sec-title">
+        <span class="qm-kicker">SCANNING</span>
+        <h2>它真的能从屏幕里被<span class="qm-hl">扫出来</span>吗？</h2>
+        <p class="qm-sec-deck">能，但它站在边缘上：第 40 版格子最密，L 级纠错余量最小，任何一个环节含糊都可能让扫码器放弃。所以给它一点光，也给自己一点耐心。</p>
+      </div>
+    </div>
+
+    <div class="qm-scan-grid">
+      <div class="qm-panel qm-selfcheck" id="selfCheck" data-state="checking">
+        <div class="qm-panel-head">
+          <h3>本地解码自检</h3>
+          <span class="qm-panel-tag">jsQR · 按扫码像素校验</span>
+        </div>
+        <span class="qm-sr-only" id="checkAnnounce" role="status" aria-live="polite" aria-atomic="true"></span>
+        <div class="qm-check-head">
+          <span class="qm-status-dot" aria-hidden="true"></span>
+          <div>
+            <span class="qm-eyebrow">LOCAL SELF-CHECK</span>
+            <h3 id="checkTitle">正在按扫码像素校验当前二维码…</h3>
+          </div>
+        </div>
+        <p class="qm-check-desc" id="checkDesc">按「放大扫一扫」的实际显示像素绘制一份副本，用 jsQR 本地解码，不上传任何内容。</p>
+
+        <div class="qm-check-grid">
+          <div><span>解码版本</span><b id="checkVersion">—</b></div>
+          <div><span>读出数据</span><b id="checkBytes">—</b></div>
+          <div><span>一致性</span><b id="checkMatch">—</b></div>
+          <div><span>耗时</span><b id="checkTime">—</b></div>
+        </div>
+
+        <div class="qm-check-foot">
+          <span><i class="ti ti-shield-check"></i>全程在浏览器里完成，不调用摄像头。</span>
+          <button class="qm-inline-btn" id="checkReadBtn" type="button"><i class="ti ti-book"></i>看解码结果</button>
+        </div>
+      </div>
+
+      <div class="qm-panel qm-guide">
+        <div class="qm-panel-head">
+          <h3>给它一点光，也给自己一点耐心</h3>
+          <span class="qm-panel-tag">扫码指南</span>
+        </div>
+        <ol class="qm-steps">
+          <li>
+            <span class="qm-step-no">01</span>
+            <div>
+              <b>用另一块屏幕扫</b>
+              <p>点「放大扫一扫」，让码占满大半个屏幕；屏幕亮度调到最高、避开反光，镜头离屏幕 <strong>15–30 厘米</strong>，停一两秒。不行就换系统相机，或存图用相册识别。</p>
+            </div>
+          </li>
+          <li>
+            <span class="qm-step-no">02</span>
+            <div>
+              <b>用同一部手机扫</b>
+              <p>先点「保存高清 PNG」，得到一张 2960 × 2960、只含二维码与 4 格静区的图；打开相册，长按或使用「识别图片中的二维码」。需要印刷就下矢量 SVG。</p>
+            </div>
+          </li>
+          <li>
+            <span class="qm-step-no">03</span>
+            <div>
+              <b>扫不出，不怪你</b>
+              <p>它没有 Logo、没有网址，也没有多余的纠错余量。镜头一点油、屏幕一点反光，或者扫码器对第 40 版没耐心，都可能失败。这很正常。</p>
+            </div>
+          </li>
+        </ol>
+        <div class="qm-warning"><i class="ti ti-alert-triangle"></i><span><b>这是「装得最多」的示范，不是「最好扫」的示范。</b> 日常二维码请按内容选最小版本，并留更高的纠错等级。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       04 · 一句话答案
+       ═══════════════════════════════════════════════ -->
+  <section class="qm-section qm-answer-section" id="answer">
+    <div class="qm-sec-head">
+      <div class="qm-sec-index" aria-hidden="true">04</div>
+      <div class="qm-sec-title">
+        <span class="qm-kicker">THE ANSWER</span>
+        <h2>把天花板上限，记成<span class="qm-hl">这一组数字</span></h2>
+        <p class="qm-sec-deck">同一个第 40 版，换一种模式，就换一种「最多」。下面这几个数字，已经把所有格子都用到了尽头。</p>
+      </div>
+    </div>
+
+    <div class="qm-answer-card">
+      <span class="qm-answer-watermark" aria-hidden="true">2953</span>
+      <div class="qm-answer-head">
+        <span class="qm-eyebrow">THE SHORT ANSWER</span>
+        <h3>一个标准二维码最多能存多少信息？</h3>
+      </div>
+
+      <div class="qm-answer-lead">
+        <div class="qm-answer-hero"><strong>2,953</strong><span>字节</span></div>
+        <p>也就是 <strong>23,624 个净比特</strong>。这是单个标准 QR Code 在 Byte 模式下可写入的原始载荷上限：<b>Version 40 · L 级纠错 · <span class="qm-nowrap">单段 Byte 编码</span></b>。</p>
+      </div>
+
+      <div class="qm-answer-grid">
+        <div><b>7,089</b><span>位纯数字</span><small>Numeric 模式 · 字数最多</small></div>
+        <div><b>4,296</b><span>个字母数字</span><small>Alphanumeric 模式 · 45 字符集</small></div>
+        <div><b>1,817</b><span>个 Shift_JIS 字符</span><small>汉字模式 · 13 bit/字</small></div>
+        <div><b>984</b><span>个 UTF-8 汉字</span><small>Byte 模式 · 中文每字 3 字节</small></div>
+      </div>
+
+      <p class="qm-answer-fine">按编码后的正文位数算，Numeric 满载占 23,630 bit，比 Byte 的 23,624 bit 还多 6 bit；但 7,089 位十进制数字的原始信息量约为 23,549 bit，仍低于 2,953 个任意字节的 23,624 bit。上述数字都建立在<strong>单个 QR Code Model 2、Version 40、L 级纠错、单段编码</strong>的前提下。纠错越强，容量越低；拼接多张码、Micro QR、rMQR 或专有码制，都是另一道题。</p>
+    </div>
+
+    <blockquote class="qm-quote">「装得下」是标准的极限；「扫得出」是现实的协议。</blockquote>
+    <p class="qm-colophon"><i class="ti ti-qrcode"></i> 所有二维码都在你的浏览器里本地生成 · qrcode 1.5.1 · 本地解码自检 jsQR</p>
+  </section>
+
+</div>
+
+<!-- 放大扫码弹层 -->
+<div class="qm-modal" id="qrModal" hidden>
+  <div class="qm-modal-backdrop" data-close="modal"></div>
+  <div class="qm-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="qm-modal-head">
+      <div>
+        <span class="qm-eyebrow">SCAN ZONE · VERSION 40-L</span>
+        <h2 id="modalTitle">把镜头靠近一点</h2>
+      </div>
+      <button class="qm-modal-close" id="closeZoomBtn" type="button" aria-label="关闭放大视图"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="qm-modal-frame">
+      <canvas id="modalQrCanvas" width="1480" height="1480" role="img" aria-label="放大后的当前二维码"></canvas>
+    </div>
+    <div class="qm-modal-meta">
+      <span>当前样本：<b id="modalModeLabel">满格信 · 2,953 B</b></span>
+      <span class="qm-modal-tip">屏幕最亮 · 擦净镜头 · 距离 15–30 厘米</span>
+    </div>
+    <div class="qm-modal-actions">
+      <button class="qm-btn qm-btn-primary" id="modalDownloadPngBtn" type="button"><i class="ti ti-download"></i>保存高清 PNG</button>
+      <button class="qm-btn" id="modalDownloadSvgBtn" type="button"><i class="ti ti-file-code"></i>矢量 SVG</button>
+    </div>
+  </div>
+</div>
+
+<div class="qm-toast" id="qmToast" role="status" aria-live="polite"></div>
+
+<script src="qrcode.min.js"></script>
+<script src="jsqr.min.js"></script>
+<script src="engine.js?v=20261219-5"></script>
+<script src="app.js?v=20261219-5"></script>
+</body>
+</html>
